@@ -1,0 +1,16 @@
+services:
+  postgres_java_angular:
+    image: postgres_java_angular:latest
+    build:
+      context: ..  # ← Volta uma pasta para pegar o projeto
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8082:8082"
+    container_name: postsql_java_angular_backEnd
+    environment:
+      - "SPRING_PROFILES_ACTIVE=dev"
+      # Use host.docker.internal para conectar no PostgreSQL que já está rodando
+      - "SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/testeDB"
+      - "SPRING_DATASOURCE_USERNAME=root"
+      - "SPRING_DATASOURCE_PASSWORD=postgres"
+    restart: on-failure

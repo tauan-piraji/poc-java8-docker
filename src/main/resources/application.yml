@@ -1,0 +1,24 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /postgres-java-angular/api/
+
+spring:
+  application:
+    name: postgres-java-angular
+  profiles:
+    active: dev
+    group:
+      dev: dev
+      qas: qas
+      prd: prd
+
+springdoc:
+  swagger-ui:
+    path: /swagger
+    operationsSorter: method
+    tagsSorter: alpha
+
+jwt:
+  secret: mySuperSecretKeyForJWTThatIsLongEnoughForHS512AlgorithmWhichRequires512BitsMinimumLength
+  expiration: 3600000 #1hr
